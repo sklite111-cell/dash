@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ffd700, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.last-updated {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.tab {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #ffd700, #ff6b6b);
+  color: #000;
+  font-weight: bold;
+}
+
+/* Dashboard Grid */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.card h2, .card h3 {
+  margin-bottom: 15px;
+  color: #ffd700;
+  font-size: 1.3rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Price Overview */
+.price-overview {
+  text-align: center;
+}
+
+.price-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.current-price {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.change {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.change.positive {
+  color: #4ecdc4;
+}
+
+.change.negative {
+  color: #ff6b6b;
+}
+
+/* Key Levels */
+.levels-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.level-item {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border-left: 4px solid #888;
+}
+
+.level-item.call {
+  border-left-color: #4ecdc4;
+}
+
+.level-item.put {
+  border-left-color: #ff6b6b;
+}
+
+.label {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.subvalue {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* Chart Sections */
+.chart-section {
+  min-height: 300px;
+}
+
+.chart-section h3 {
+  margin-bottom: 20px;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Loading State */
+.loading, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #ffd700;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error h2 {
+  color: #ff6b6b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .current-price {
+    font-size: 2rem;
+  }
+  
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .tab {
+    width: 100%;
+  }
+  
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tooltip Customization */
+.recharts-tooltip-wrapper {
+  z-index: 100 !important;
+}
+
+/* Reference Line Labels */
+.recharts-label-list text {
+  font-size: 12px;
+  font-weight: bold;
+}
